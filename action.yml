@@ -1,0 +1,60 @@
+name: 'CertCliff 2027 — SC-081v3 & Chrome 164+ TLS Gate'
+description: 'Blocks PRs introducing >100-day TLS certificates (CA/B Forum Ballot SC-081v3) or Chrome 164+/Edge distrusted ECDSA P-256 / legacy Root CA chains before 15/03/2027.'
+author: 'VeriStack Studio (NGrey9)'
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  target-path:
+    description: 'Path to PEM certificate directory, X.509 bundle, JSON inventory, or cert-manager YAML manifests.'
+    required: false
+    default: '.'
+  cutoff:
+    description: 'Policy cutoff date in YYYY-MM-DD (default: 2027-03-15 for 100-day + Chrome 164+ P-256 CA distrust; use 2029-03-15 for 47-day).'
+    required: false
+    default: '2027-03-15'
+  format:
+    description: 'Report output format: sarif, json, or md.'
+    required: false
+    default: 'sarif'
+  output-path:
+    description: 'Destination path for generated audit report.'
+    required: false
+    default: 'certcliff-report.sarif.json'
+  fail-on-cliff:
+    description: 'Fail the workflow (exit code 2) when SC-081v3 lifetime or Chrome 164+ P-256/legacy CA cliff violations are found.'
+    required: false
+    default: 'true'
+  fail-on-warning:
+    description: 'Also fail the workflow when operational warnings (manual renewal, wildcard DNS-01) are detected.'
+    required: false
+    default: 'false'
+  write-step-summary:
+    description: 'Write formatted Markdown audit summary to GITHUB_STEP_SUMMARY.'
+    required: false
+    default: 'true'
+  reference-date:
+    description: 'Optional deterministic ISO-8601 UTC date for expiration evaluation.'
+    required: false
+    default: ''
+
+outputs:
+  status:
+    description: 'Overall compliance status (PASS, WARN, or CLIFF_VIOLATION).'
+  score:
+    description: 'Deterministic TLS readiness score from 0 to 100.'
+  total-certs:
+    description: 'Total number of certificates evaluated.'
+  violation-count:
+    description: 'Number of certificates with active cliff violations.'
+  p256-ca-count:
+    description: 'Number of certificates impacted by Chrome 164+ ECDSA P-256 CA distrust.'
+  lifetime-violation-count:
+    description: 'Number of leaf certificates exceeding the 100-day 15/03/2027 lifetime limit.'
+  report-path:
+    description: 'Absolute path to the generated SARIF/JSON/Markdown report file.'
+
+runs:
+  using: 'node24'
+  main: 'src/action.ts'

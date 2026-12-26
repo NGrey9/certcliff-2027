@@ -1,0 +1,44 @@
+{
+  "fleetName": "Automated ACME 60-Day Fleet (SC-081v3 Ready)",
+  "certificates": [
+    {
+      "id": "acme-api-01",
+      "commonName": "api.modern-saas.example",
+      "sans": ["api.modern-saas.example", "edge.modern-saas.example"],
+      "validFrom": "2026-12-01T00:00:00Z",
+      "validTo": "2027-01-30T00:00:00Z",
+      "keyAlgorithm": "ECDSA P-384 (secp384r1)",
+      "signatureAlgorithm": "ecdsa-with-SHA384",
+      "issuer": "Let's Encrypt E6 (P-384)",
+      "issuerKeyAlgorithm": "ECDSA P-384 (secp384r1)",
+      "automation": "cert-manager",
+      "acmeAri": true
+    },
+    {
+      "id": "acme-app-02",
+      "commonName": "app.modern-saas.example",
+      "sans": ["app.modern-saas.example"],
+      "validFrom": "2026-12-10T00:00:00Z",
+      "validTo": "2027-01-24T00:00:00Z",
+      "keyAlgorithm": "ECDSA P-384 (secp384r1)",
+      "signatureAlgorithm": "ecdsa-with-SHA384",
+      "issuer": "Google Trust Services WE2 (P-384)",
+      "issuerKeyAlgorithm": "ECDSA P-384 (secp384r1)",
+      "automation": "caddy",
+      "acmeAri": true
+    },
+    {
+      "id": "acme-auth-03",
+      "commonName": "auth.modern-saas.example",
+      "sans": ["auth.modern-saas.example"],
+      "validFrom": "2026-12-15T00:00:00Z",
+      "validTo": "2027-01-29T00:00:00Z",
+      "keyAlgorithm": "RSA-3072",
+      "signatureAlgorithm": "sha256WithRSAEncryption",
+      "issuer": "Let's Encrypt R11 (RSA-3072)",
+      "issuerKeyAlgorithm": "RSA-3072",
+      "automation": "acme-ari",
+      "acmeAri": true
+    }
+  ]
+}

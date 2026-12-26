@@ -1,0 +1,18 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: legacy-ingress-tls
+  namespace: production
+spec:
+  secretName: legacy-ingress-tls-secret
+  duration: 4800h
+  renewBefore: 720h
+  issuerRef:
+    name: legacy-ca-issuer
+    kind: ClusterIssuer
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+  dnsNames:
+    - payments.example.com
+    - api.example.com

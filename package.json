@@ -1,0 +1,51 @@
+{
+  "name": "@veristack/certcliff-2027",
+  "version": "1.0.0",
+  "description": "CertCliff 2027 — Zero-dependency TLS certificate cliff scanner, MCP server, GitHub Action, and browser workbench for the 15/03/2027 dual deadline: CA/B Forum Ballot SC-081v3 (100-day -> 47-day max lifetime) and Chrome 164+/Edge ECDSA P-256 & legacy Root CA distrust.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Nguyen Thanh Nhan / VeriStack Studio <nguyennhanqng123@gmail.com>",
+  "homepage": "https://ngrey9.github.io/certcliff-2027/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NGrey9/certcliff-2027.git"
+  },
+  "bugs": {
+    "url": "https://github.com/NGrey9/certcliff-2027/issues"
+  },
+  "keywords": [
+    "tls",
+    "x509",
+    "sc-081v3",
+    "cabforum",
+    "chrome-root-program",
+    "ecdsa-p256",
+    "acme-ari",
+    "cert-manager",
+    "sarif",
+    "mcp",
+    "devops",
+    "security"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "exports": {
+    ".": "./src/core/cert-analyzer.ts",
+    "./cli": "./src/cli.ts",
+    "./mcp": "./src/mcp-server.ts"
+  },
+  "bin": {
+    "certcliff": "./src/cli.ts",
+    "certcliff-mcp": "./src/mcp-server.ts"
+  },
+  "scripts": {
+    "cli": "node ./src/cli.ts",
+    "mcp": "node ./src/mcp-server.ts",
+    "test": "node --test ./tests/*.test.ts",
+    "test:ui": "python ./tests/playwright-subpath-audit.py",
+    "verify": "node --test ./tests/*.test.ts && python ./tests/playwright-subpath-audit.py"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

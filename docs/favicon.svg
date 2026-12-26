@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CertCliff 2027">
+  <defs>
+    <linearGradient id="cc-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="55%" stop-color="#14b8a6"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#090d16"/>
+  <path d="M32 8L52 16V31C52 44.5 43.2 53.6 32 57C20.8 53.6 12 44.5 12 31V16L32 8Z" fill="none" stroke="url(#cc-grad)" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M23 32L29.5 38.5L42 25" fill="none" stroke="#14b8a6" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="47" cy="17" r="5" fill="#fb7185"/>
+</svg>

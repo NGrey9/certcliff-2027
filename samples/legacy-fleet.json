@@ -1,0 +1,46 @@
+{
+  "fleetName": "Legacy 398-Day Enterprise Fleet (CRITICAL Cliff Breach)",
+  "certificates": [
+    {
+      "id": "legacy-edge-01",
+      "commonName": "checkout.enterprise-corp.example",
+      "sans": ["checkout.enterprise-corp.example", "*.enterprise-corp.example"],
+      "validFrom": "2026-01-15T00:00:00Z",
+      "validTo": "2027-02-17T00:00:00Z",
+      "keyAlgorithm": "RSA-2048",
+      "signatureAlgorithm": "sha256WithRSAEncryption",
+      "issuer": "Entrust Certification Authority - L1K",
+      "issuerKeyAlgorithm": "ECDSA P-256 (secp256r1)",
+      "caCurveOid": "1.2.840.10045.3.1.7",
+      "automation": "manual",
+      "acmeAri": false
+    },
+    {
+      "id": "legacy-api-02",
+      "commonName": "api.enterprise-corp.example",
+      "sans": ["api.enterprise-corp.example"],
+      "validFrom": "2026-02-01T00:00:00Z",
+      "validTo": "2027-03-06T00:00:00Z",
+      "keyAlgorithm": "ECDSA P-256 (secp256r1)",
+      "signatureAlgorithm": "ecdsa-with-SHA256",
+      "issuer": "Enterprise Legacy Intermediate CA G2",
+      "issuerKeyAlgorithm": "ECDSA P-256 (secp256r1)",
+      "caCurveOid": "1.2.840.10045.3.1.7",
+      "automation": "manual",
+      "acmeAri": false
+    },
+    {
+      "id": "legacy-portal-03",
+      "commonName": "portal.enterprise-corp.example",
+      "sans": ["portal.enterprise-corp.example"],
+      "validFrom": "2026-03-01T00:00:00Z",
+      "validTo": "2027-04-03T00:00:00Z",
+      "keyAlgorithm": "RSA-2048",
+      "signatureAlgorithm": "sha256WithRSAEncryption",
+      "issuer": "Global Legacy Intermediate CA",
+      "issuerKeyAlgorithm": "RSA-2048",
+      "automation": "manual",
+      "acmeAri": false
+    }
+  ]
+}

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'self'; object-src 'none';">
+  <title>CertCliff 2027 — 15/03/2027 TLS Dual-Cliff Scanner &amp; Interactive Workbench</title>
+  <meta name="description" content="Zero-install offline TLS readiness workbench, Node 24 CLI, MCP Server, and GitHub Action for the 15/03/2027 dual deadline: CA/B Forum Ballot SC-081v3 (100-day to 47-day max lifetime) and Chrome 164+/Edge ECDSA P-256 &amp; legacy Root CA distrust.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">CC</span>
+        <span>
+          CertCliff 2027
+          <span class="brand-sub">v1.0.0 &middot; SC-081v3 &amp; Chrome 164+ TLS Guard</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="#workbench">Workbench</a></li>
+          <li><a href="#dual-cliff">15/03/2027 Cliff</a></li>
+          <li><a href="#cli-mcp">CLI &amp; MCP</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="https://github.com/NGrey9/certcliff-2027" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a class="btn btn-primary btn-sm" href="https://ngrey9.github.io/veristack-studio/#services" target="_blank" rel="noopener noreferrer">Migration Sprint</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            Hard TLS Cutoff: 15 March 2027 &middot; 0 Runtime Dependencies &middot; MIT Core
+          </span>
+          <h1>Stop the 15/03/2027 Dual TLS Cliff Before Chrome Blocks Your Fleet.</h1>
+          <p class="hero-lead">
+            Audit X.509 PEM certificate chains, JSON inventories, and Kubernetes <code>cert-manager</code> manifests
+            100% offline against both <strong>CA/B Forum Ballot SC-081v3</strong> (<strong>100-day</strong> cap on
+            <code>15/03/2027</code>, <strong>47-day</strong> cap on <code>15/03/2029</code>) and
+            <strong>Chrome 164+ / Edge ECDSA P-256 CA Distrust</strong> (<code>OID 1.2.840.10045.3.1.7</code>) &mdash;
+            complete with SARIF 2.1.0 CI gates, native MCP Server, BigInt outage exposure math, and 1-click ACME ARI auto-fix configs.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#workbench">Launch Zero-Install Workbench</a>
+            <a class="btn btn-secondary" href="#cli-mcp">CLI, MCP &amp; GitHub Action</a>
+            <a class="btn btn-secondary" href="https://ngrey9.github.io/veristack-studio/#services" target="_blank" rel="noopener noreferrer">Book TLS Cliff Migration Sprint</a>
+          </div>
+          <div class="trust-row">
+            <span>100% Client-Side Strict CSP &middot; 0 Bytes Uploaded</span>
+            <span>Zero External Dependencies (Node 24 + node:crypto)</span>
+            <span>SARIF 2.1.0 &middot; Native MCP stdio &middot; GitHub Action</span>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="15 March 2027 dual deadline schedule">
+          <div class="hero-panel-header">
+            <span>DUAL TECHNICAL DEADLINE</span>
+            <span>2027-03-15 00:00 UTC</span>
+          </div>
+          <div class="countdown-box">
+            <div class="countdown-label">Countdown to 15 March 2027 Enforcement</div>
+            <div class="countdown-value tabular" id="cliff-countdown">Calculating...</div>
+          </div>
+          <ul class="sla-list">
+            <li class="sla-item">
+              <div>
+                <strong>CA/B Forum Ballot SC-081v3</strong>
+                <small>Max public TLS validity &amp; DCV reuse cut from 200d &rarr; 100d on 15/03/2027, then 47d on 15/03/2029.</small>
+              </div>
+              <span class="pill pill-rose tabular">100 Days</span>
+            </li>
+            <li class="sla-item">
+              <div>
+                <strong>Chrome 164+ &amp; Edge Root Policy</strong>
+                <small>Distrusts TLS chains containing ECDSA P-256 (<code>1.2.840.10045.3.1.7</code>) CA/intermediate keys &amp; legacy roots.</small>
+              </div>
+              <span class="pill pill-amber tabular">P-256 CA Block</span>
+            </li>
+            <li class="sla-item">
+              <div>
+                <strong>ACME ARI &amp; P-384 / RSA-3072 Target</strong>
+                <small>Automated 60-day / 30-day renewal via cert-manager, Caddy, or acme.sh with RFC 9773 ARI signaling.</small>
+              </div>
+              <span class="pill pill-emerald tabular">100/100 Safe</span>
+            </li>
+          </ul>
+          <p class="panel-footnote">
+            Deterministic CI exit codes: <code>0</code> PASS &middot; <code>2</code> CLIFF-VIOLATION &middot; <code>1</code> ERROR.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="workbench">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">100% Offline Browser Engine &middot; Strict CSP &middot; Zero CDN &middot; Zero Uploads</span>
+          <h2>Interactive TLS Cliff Audit Workbench &amp; BigInt Risk Calculator</h2>
+          <p>
+            Select one of <strong>3 realistic enterprise fleet presets</strong> below &mdash; or paste your own
+            <strong>certificate inventory JSON</strong> or raw <strong>X.509 PEM / fullchain PEM</strong> blocks &mdash;
+            to inspect SC-081v3 &amp; Chrome 164+ P-256 CA compliance, model annual renewal workload in exact
+            <code>BigInt</code> arithmetic, copy 1-click <code>cert-manager</code> / Caddy / Nginx fixes, and export
+            Boardroom Readiness Reports.
+          </p>
+        </div>
+
+        <div class="wb-shell">
+          <div class="wb-toolbar">
+            <div class="preset-group" role="group" aria-label="Certificate fleet presets">
+              <button type="button" class="btn btn-danger-outline btn-sm preset-btn" data-preset="legacy398" id="preset-legacy398">
+                (a) Legacy 398-Day Enterprise Fleet
+              </button>
+              <button type="button" class="btn btn-amber-outline btn-sm preset-btn" data-preset="mixed200" id="preset-mixed200">
+                (b) Mixed 200-Day + Manual Renewals
+              </button>
+              <button type="button" class="btn btn-emerald-outline btn-sm preset-btn" data-preset="acmeReady60" id="preset-acmeReady60">
+                (c) Automated ACME 60-Day Fleet (100/100)
+              </button>
+            </div>
+
+            <label class="cutoff-control" for="wb-cutoff">
+              <span>Cutoff Policy:</span>
+              <select id="wb-cutoff" class="select-input">
+                <option value="2027-03-15" selected>2027-03-15 (100d + P-256 CA)</option>
+                <option value="2029-03-15">2029-03-15 (47d + P-256 CA)</option>
+                <option value="2026-06-01">2026-06-01 (200d Baseline)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="wb-grid">
+            <div class="wb-pane">
+              <h3 class="wb-pane-title">
+                <span>Certificate Inventory JSON or X.509 PEM Input</span>
+                <span class="pill pill-blue">Offline Parser</span>
+              </h3>
+              <label for="wb-input" class="sr-only">Paste certificate inventory JSON or PEM certificate blocks</label>
+              <textarea id="wb-input" class="wb-textarea" spellcheck="false" aria-label="Certificate inventory JSON or PEM input"></textarea>
+              <div class="wb-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="wb-analyze-btn">Run Cliff Audit</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="wb-export-json">Download JSON Report</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="wb-export-sarif">Download SARIF 2.1.0</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="wb-export-html">Download Printable HTML</button>
+              </div>
+              <div id="wb-error" class="alert-banner is-hidden" role="alert"></div>
+            </div>
+
+            <div class="wb-pane">
+              <div class="score-header">
+                <div>
+                  <div class="score-number-wrap">
+                    <span id="wb-score-value" class="score-big tabular">0</span>
+                    <span class="score-denom">/ 100 Readiness Score</span>
+                  </div>
+                  <progress id="wb-score-meter" class="score-meter" value="0" max="100"></progress>
+                </div>
+                <span id="wb-verdict-pill" class="pill pill-rose">CLIFF VIOLATION</span>
+              </div>
+
+              <div class="kpi-grid">
+                <div class="kpi-card">
+                  <span class="kpi-label">Certificates Evaluated</span>
+                  <span class="kpi-value tabular" id="kpi-total">0</span>
+                </div>
+                <div class="kpi-card">
+                  <span class="kpi-label">Cliff Violations</span>
+                  <span class="kpi-value tabular" id="kpi-violations">0</span>
+                </div>
+                <div class="kpi-card">
+                  <span class="kpi-label">Chrome P-256 CA Hits</span>
+                  <span class="kpi-value tabular" id="kpi-p256">0</span>
+                </div>
+              </div>
+
+              <div class="table-scroll">
+                <table class="data-table" aria-label="Evaluated certificate matrix">
+                  <thead>
+                    <tr>
+                      <th>Domain / CN</th>
+                      <th>Lifetime</th>
+                      <th>Key</th>
+                      <th>Issuer / CA Risk</th>
+                      <th>Renewal</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="wb-cert-tbody"></tbody>
+                </table>
+              </div>
+
+              <ul id="wb-findings-list" class="findings-list" aria-label="Audit findings"></ul>
+            </div>
+          </div>
+
+          <div class="sub-grid">
+            <div class="wb-pane">
+              <h3 class="wb-pane-title">
+                <span>Annual Outage Risk &amp; Renewal Workload Calculator</span>
+                <span class="pill pill-muted">Exact BigInt</span>
+              </h3>
+              <div class="calc-inputs">
+                <label class="field-label" for="calc-outage-cost">
+                  <span>Outage Cost / Hour (USD)</span>
+                  <input type="number" id="calc-outage-cost" class="number-input" value="15000" min="0" step="500">
+                </label>
+                <label class="field-label" for="calc-eng-rate">
+                  <span>SRE Rate / Hour (USD)</span>
+                  <input type="number" id="calc-eng-rate" class="number-input" value="120" min="0" step="10">
+                </label>
+                <label class="field-label" for="calc-manual-mins">
+                  <span>Minutes / Manual Renewal</span>
+                  <input type="number" id="calc-manual-mins" class="number-input" value="45" min="1" step="5">
+                </label>
+                <label class="field-label" for="calc-outage-hours">
+                  <span>Avg Outage Incident (Hrs)</span>
+                  <input type="number" id="calc-outage-hours" class="number-input" value="3" min="1" step="1">
+                </label>
+              </div>
+              <div class="calc-results-grid">
+                <div class="kpi-card">
+                  <span class="kpi-label">2027 Annual Renewals (100d)</span>
+                  <span class="kpi-value tabular" id="calc-renewals-2027">0 / yr</span>
+                </div>
+                <div class="kpi-card">
+                  <span class="kpi-label">2029 Annual Renewals (47d)</span>
+                  <span class="kpi-value tabular" id="calc-renewals-2029">0 / yr</span>
+                </div>
+                <div class="kpi-card">
+                  <span class="kpi-label">Manual SRE Toil (2027)</span>
+                  <span class="kpi-value tabular" id="calc-manual-hours">0 hrs / yr</span>
+                </div>
+                <div class="kpi-card">
+                  <span class="kpi-label">Manual Labor Cost (2027)</span>
+                  <span class="kpi-value tabular" id="calc-labor-2027">$0.00</span>
+                </div>
+                <div class="kpi-card">
+                  <span class="kpi-label">2027 Outage Exposure Risk</span>
+                  <span class="kpi-value tabular" id="calc-exposure-2027">$0.00</span>
+                </div>
+                <div class="kpi-card">
+                  <span class="kpi-label">Est. Savings w/ ACME ARI</span>
+                  <span class="kpi-value tabular" id="calc-savings-2027">$0.00</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="wb-pane">
+              <h3 class="wb-pane-title">
+                <span>1-Click Auto-Fix Config (SC-081v3 + ECDSA P-384)</span>
+                <span class="copy-feedback" id="wb-copy-feedback" aria-live="polite"></span>
+              </h3>
+              <div class="tab-bar" role="tablist" aria-label="Auto-remediation targets">
+                <button type="button" class="tab-btn is-active" data-rem-tab="cert-manager" id="tab-cert-manager">cert-manager YAML</button>
+                <button type="button" class="tab-btn" data-rem-tab="caddy" id="tab-caddy">Caddyfile (ARI)</button>
+                <button type="button" class="tab-btn" data-rem-tab="nginx" id="tab-nginx">Nginx + acme.sh</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="wb-copy-remediation">Copy Config</button>
+              </div>
+              <pre><code id="wb-remediation-code"></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="dual-cliff">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Primary Standards Grounding</span>
+          <h2>Why 15 March 2027 Breaks Legacy DevOps Pipelines Twice</h2>
+          <p>
+            Unlike soft compliance guidelines, browser root programs and public CAs enforce both policy transitions
+            mechanically at handshake and issuance time.
+          </p>
+        </div>
+
+        <div class="cards-3">
+          <article class="card">
+            <h3>1. CA/B Forum Ballot SC-081v3</h3>
+            <p>
+              Public TLS certificate maximum lifetimes drop in mandatory steps: <code>200 days</code> (current),
+              <strong><code>100 days</code> on 15/03/2027</strong>, and <strong><code>47 days</code> on 15/03/2029</strong>.
+              Manual renewal tickets fail at 6&ndash;12 rotations per certificate per year.
+            </p>
+          </article>
+          <article class="card">
+            <h3>2. Chrome 164+ &amp; Edge P-256 CA Distrust</h3>
+            <p>
+              Starting <code>2027-03-15 00:00:00 UTC</code>, Chrome 164+ and Edge distrust chains containing CA or
+              intermediate certificates backed by <strong>ECDSA P-256</strong> (<code>OID 1.2.840.10045.3.1.7</code>)
+              alongside legacy distrusted Root CA hierarchies.
+            </p>
+          </article>
+          <article class="card">
+            <h3>3. Zero-Dependency Offline Verification</h3>
+            <p>
+              CertCliff 2027 inspects real X.509 ASN.1 DER keys, signature OIDs, cryptographic issuer signatures, SANs,
+              and <code>cert-manager</code> YAML locally on Node 24 with <code>0</code> external packages and <code>0</code> telemetry.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cli-mcp">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">CLI &middot; Native MCP Server &middot; GitHub Action</span>
+          <h2>Drop Into Local Terminals, AI Coding Agents, and CI Pull Requests</h2>
+          <p>
+            Run offline scans in milliseconds, attach the <code>stdio</code> MCP server to Cursor or Claude Code, or
+            block PRs introducing <code>&gt;100-day</code> manifests with our Node 24 GitHub Action.
+          </p>
+        </div>
+
+        <div class="cards-2">
+          <article class="card">
+            <h3>Zero-Dependency Node 24 CLI</h3>
+            <pre><code># Audit PEM directory, inventory JSON, or cert-manager YAML
+node src/cli.ts scan ./samples/legacy-fleet.json --format md --cutoff 2027-03-15
+
+# Emit SARIF 2.1.0 for GitHub Code Scanning
+node src/cli.ts scan ./certs --format sarif --cutoff 2027-03-15 --out certcliff.sarif.json
+
+# Generate ready-to-apply Kubernetes cert-manager YAML
+node src/cli.ts remediate ./samples/legacy-fleet.json --target cert-manager --key ecdsa-p384 --days 60</code></pre>
+          </article>
+
+          <article class="card">
+            <h3>GitHub Action &amp; Native MCP Server (stdio)</h3>
+            <pre><code># .github/workflows/tls-cliff-gate.yml
+- name: CertCliff 2027 TLS Gate
+  uses: NGrey9/certcliff-2027@v1
+  with:
+    target-path: ./infra/tls
+    cutoff: '2027-03-15'
+    format: sarif
+    fail-on-cliff: 'true'
+
+# MCP Server (3 tools: certcliff_audit_pem, certcliff_check_inventory, certcliff_generate_acme_plan)
+node src/mcp-server.ts</code></pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">MIT Open Core + One-Time Commercial Licensing via Polar.sh MoR</span>
+          <h2>Enterprise CLM Protection Without $15,000/yr Per-Seat Lock-In</h2>
+          <p>
+            Start immediately with the MIT open-source CLI, browser workbench, and MCP core &mdash; or upgrade to
+            one-time commercial packs backed by our <a href="./refund.html">14-Day Refund Policy</a>.
+          </p>
+        </div>
+
+        <div class="cards-3">
+          <article class="card">
+            <span class="pill pill-muted">MIT Open Source</span>
+            <div class="price-tag">$0</div>
+            <div class="price-sub">Forever free &middot; zero telemetry</div>
+            <ul class="check-list">
+              <li>Zero-install offline browser workbench</li>
+              <li>Node 24 CLI (JSON, SARIF 2.1.0, Markdown)</li>
+              <li>Native stdio MCP Server (3 core tools)</li>
+              <li>Single-repo GitHub Action gate</li>
+            </ul>
+            <a class="btn btn-secondary" href="https://github.com/NGrey9/certcliff-2027" target="_blank" rel="noopener noreferrer">Clone on GitHub</a>
+          </article>
+
+          <article class="card is-featured">
+            <span class="pill pill-emerald">Indie Pro &middot; Polar.sh MoR</span>
+            <div class="price-tag">$39</div>
+            <div class="price-sub">One-time payment &middot; lifetime updates</div>
+            <ul class="check-list">
+              <li>Batch 500+ domain &amp; IaC fleet audits</li>
+              <li>Terraform / Nginx / Caddy / K8s patch generator</li>
+              <li>Priority SC-081v3 &amp; Chrome Root policy updates</li>
+              <li>14-day unconditional refund guarantee</li>
+            </ul>
+            <a class="btn btn-primary" href="https://ngrey9.github.io/veristack-studio/#services" target="_blank" rel="noopener noreferrer">Get Indie Pro License</a>
+          </article>
+
+          <article class="card">
+            <span class="pill pill-blue">Team CI &middot; Unlimited Seats</span>
+            <div class="price-tag">$129</div>
+            <div class="price-sub">One-time payment &middot; zero per-seat fees</div>
+            <ul class="check-list">
+              <li>Org-wide GitHub Actions &amp; SARIF security gates</li>
+              <li>Boardroom PDF/HTML compliance packs for SOC 2 / ISO</li>
+              <li>Custom ACME ARI + P-384 CA migration playbooks</li>
+              <li>Direct VeriStack Studio onboarding call option</li>
+            </ul>
+            <a class="btn btn-secondary" href="https://ngrey9.github.io/veristack-studio/#services" target="_blank" rel="noopener noreferrer">Get Team CI License</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Need a Fixed-Price 15/03/2027 TLS Fleet Migration Sprint?</h2>
+            <p>
+              VeriStack Studio delivers end-to-end SC-081v3 (100-day / 47-day) automation, Chrome 164+ P-256 CA chain
+              remediation, and cert-manager / ACME ARI CI hardening with 100% client IP ownership.
+            </p>
+          </div>
+          <a class="btn btn-primary" href="https://ngrey9.github.io/veristack-studio/#services" target="_blank" rel="noopener noreferrer">
+            Explore VeriStack Studio Services &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nguyen Thanh Nhan / VeriStack Studio (NGrey9). MIT Licensed Core.</div>
+      <div class="footer-links">
+        <a href="./index.html">Workbench</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="./refund.html">Refund Policy</a>
+        <a href="https://ngrey9.github.io/veristack-studio/#services" target="_blank" rel="noopener noreferrer">VeriStack Studio</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
