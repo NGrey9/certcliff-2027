@@ -5,6 +5,12 @@ All notable changes to **CertCliff 2027** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-26
+
+### Added
+- Wired live **Polar.sh** Merchant of Record USD checkout links into `docs/index.html` and `README.md` for **Indie Pro (`$39` one-time)** and **Team CI Pack (`$129` one-time)** with instant **License Key** + **`certcliff-2027-pro-v1.0.0.zip`** (`84,680 B`, SHA-256 `3581af610276d80431b0e7cbd79bedc90f5af35ec0c9f50f4fd724d56a88b7b6`) & `.sha256` delivery (90-day SC-081v3 migration playbook & Helm/`cert-manager`/Terraform/Org CI templates).
+- Added static security & Polar.sh link hygiene assertions to `tests/playwright-subpath-audit.py` verifying zero `pro-pack/` leakage into the public MIT repository.
+
 ## [1.0.0] - 2026-12-26
 
 ### Added

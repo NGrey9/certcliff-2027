@@ -8,7 +8,7 @@
 1. **CA/Browser Forum Ballot SC-081v3:** Maximum public TLS certificate validity & DCV reuse drops from `200 days` &rarr; **`100 days` on `15/03/2027`** &rarr; **`47 days` on `15/03/2029`**.
 2. **Chrome 164+ & Microsoft Edge Root Program Policy:** Starting **`2027-03-15 00:00:00 UTC`**, Chrome and Edge distrust TLS chains containing CA or intermediate certificates backed by **`ECDSA P-256` (`secp256r1`, OID `1.2.840.10045.3.1.7`)** keys, alongside legacy distrusted Root CA hierarchies.
 
-> **Architecture:** Pure TypeScript on **Node 24** (`node:crypto` `X509Certificate` + pure ASN.1 DER OID inspector), **`0` external runtime dependencies**, **`0` required network access**, **MIT Open Core**, plus commercial **Indie Pro (`$39`)** & **Team CI (`$129`)** tiers via **Polar.sh** (Merchant of Record) or fixed-price B2B delivery through [VeriStack Studio](https://ngrey9.github.io/veristack-studio/#services).
+> **Architecture:** Pure TypeScript on **Node 24** (`node:crypto` `X509Certificate` + pure ASN.1 DER OID inspector), **`0` external runtime dependencies**, **`0` required network access**, **MIT Open Core**, plus live commercial USD checkouts via **Polar.sh** (Merchant of Record) for **[Indie Pro (`$39`)](https://buy.polar.sh/polar_cl_MEMuHSn6WPp6FbUtZcr0HiwLJ9Tx3j2Ts3VmF4XzAHy)** & **[Team CI Pack (`$129`)](https://buy.polar.sh/polar_cl_6Gcbn4eWT1eNlTLQfqzgjVDH1lkpUSIHwB7PO0ttGcM)** (instant License Key + `certcliff-2027-pro-v1.0.0.zip` `84,680 B` & `.sha256`) or fixed-price B2B delivery through [VeriStack Studio](https://ngrey9.github.io/veristack-studio/#services).
 
 ---
 
@@ -107,11 +107,12 @@ tsc -p tsconfig.json --noEmit
 
 ---
 
-## Licensing, Governance & Commercial Tiers
+## Licensing, Governance & Commercial Tiers (Live Polar.sh USD Checkout)
 
 - **Open Core (`$0`):** MIT Licensed ([LICENSE](./LICENSE)) — CLI, MCP Server, GitHub Action, and offline browser workbench ([https://ngrey9.github.io/certcliff-2027/](https://ngrey9.github.io/certcliff-2027/)).
-- **Indie Pro (`$39` one-time via Polar.sh MoR):** High-volume fleet audits, IaC auto-remediation packs, and policy updates.
-- **Team CI (`$129` one-time, unlimited seats, via Polar.sh MoR):** Org-wide CI SARIF gates, boardroom compliance packs, and ACME ARI migration playbooks.
+- **Indie Pro (`$39 USD` one-time via Polar.sh MoR):** [Buy Indie Pro — $39 USD on Polar.sh](https://buy.polar.sh/polar_cl_MEMuHSn6WPp6FbUtZcr0HiwLJ9Tx3j2Ts3VmF4XzAHy) — instant **License Key** + deterministic **`certcliff-2027-pro-v1.0.0.zip`** (`84,680 B`) & **`.sha256`** download (90-day SC-081v3 migration playbook + Helm/`cert-manager`/Terraform/Caddy ACME ARI IaC templates).
+- **Team CI Pack (`$129 USD` one-time, unlimited seats, via Polar.sh MoR):** [Buy Team CI Pack — $129 USD on Polar.sh](https://buy.polar.sh/polar_cl_6Gcbn4eWT1eNlTLQfqzgjVDH1lkpUSIHwB7PO0ttGcM) — instant organization **License Key** + **`certcliff-2027-pro-v1.0.0.zip`** (`84,680 B`) & **`.sha256`**, org-wide GitHub Actions SARIF CI gate templates, Helm/Terraform/Caddy migration packs, and VAT/GST invoice.
+- **Commercial Archive Integrity (`certcliff-2027-pro-v1.0.0.zip`):** Paid Pro Pack templates are delivered exclusively through Polar.sh File Download Benefit (kept separate from this public MIT repository). Verify your downloaded archive offline against SHA-256 `3581af610276d80431b0e7cbd79bedc90f5af35ec0c9f50f4fd724d56a88b7b6` (`84,680 B`). Covered by our [14-Day Refund Policy](./docs/refund.html).
 - **Enterprise TLS Cliff Migration Sprints & Commercial Inquiries:** Fixed-price engineering delivery and commercial licensing requests via [VeriStack Studio](https://ngrey9.github.io/veristack-studio/#services).
 
 Project governance & legal documentation: [Security Policy](./SECURITY.md) · [Contributing](./CONTRIBUTING.md) · [Changelog](./CHANGELOG.md) · [Privacy Policy](./docs/privacy.html) · [Terms of Service](./docs/terms.html) · [14-Day Refund Policy](./docs/refund.html).

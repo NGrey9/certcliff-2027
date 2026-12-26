@@ -129,6 +129,16 @@ def run_static_security_audit() -> None:
     for pat, desc in forbidden_js_patterns:
         assert not pat.search(app_js), f"Forbidden {desc} found in docs/app.js"
 
+    # Verify live Polar.sh checkout links & zero commercial pro-pack/ leakage
+    assert not (ROOT / "pro-pack").exists(), "Commercial pro-pack/ directory must not exist in public MIT repo"
+    expected_polar_links = {
+        "https://buy.polar.sh/polar_cl_MEMuHSn6WPp6FbUtZcr0HiwLJ9Tx3j2Ts3VmF4XzAHy",
+        "https://buy.polar.sh/polar_cl_6Gcbn4eWT1eNlTLQfqzgjVDH1lkpUSIHwB7PO0ttGcM",
+    }
+    index_text = (DOCS_DIR / "index.html").read_text(encoding="utf-8")
+    found_polar = set(re.findall(r"https://buy\.polar\.sh/[A-Za-z0-9_-]+", index_text))
+    assert found_polar == expected_polar_links, f"Expected exact 2 Polar.sh checkout links in docs/index.html, got {found_polar}"
+
     # Check whole repo for static private keys (GH013 protection)
     priv_re = re.compile(r"-----BEGIN " + r"(?:RSA |EC |DSA |OPENSSH |ENCRYPTED )?" + r"PRIVATE KEY-----")
     for p in ROOT.rglob("*"):

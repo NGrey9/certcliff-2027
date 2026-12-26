@@ -1,6 +1,6 @@
 {
   "name": "@veristack/certcliff-2027",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "CertCliff 2027 — Zero-dependency TLS certificate cliff scanner, MCP server, GitHub Action, and browser workbench for the 15/03/2027 dual deadline: CA/B Forum Ballot SC-081v3 (100-day -> 47-day max lifetime) and Chrome 164+/Edge ECDSA P-256 & legacy Root CA distrust.",
   "type": "module",
   "license": "MIT",
