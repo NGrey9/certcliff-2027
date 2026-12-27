@@ -1,5 +1,7 @@
 # CertCliff 2027
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-ngrey9-certcliff-2027-1b5b98c6/badge.svg)](https://www.tensorblock.co/mcp/servers/github-ngrey9-certcliff-2027-1b5b98c6)
+
 **Zero-dependency TLS Dual-Cliff Scanner, Native MCP Server, GitHub Action & Zero-Install Browser Workbench** built for the hard **`15 March 2027`** WebPKI transition:
 
 - **Repository:** [https://github.com/NGrey9/certcliff-2027](https://github.com/NGrey9/certcliff-2027)
