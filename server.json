@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.NGrey9/certcliff-2027",
+  "title": "CertCliff 2027",
+  "description": "Offline ASN.1 DER X.509 auditor & stdio MCP server for SC-081v3 and Chrome 164+ TLS cliffs.",
+  "version": "1.0.1",
+  "websiteUrl": "https://ngrey9.github.io/certcliff-2027/",
+  "repository": {
+    "url": "https://github.com/NGrey9/certcliff-2027",
+    "source": "github",
+    "id": "1512457626"
+  },
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/ngrey9/certcliff-2027:v1.0.1",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

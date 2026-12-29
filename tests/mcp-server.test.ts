@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { buildSignedChainPem } from './helpers/x509-gen.ts';
@@ -203,4 +204,75 @@ test('MCP stdio E2E subprocess test (Content-Length LSP framing)', async () => {
   assert.equal(responses.length, 2);
   assert.equal(responses[0]!.id, 10);
   assert.equal(responses[1]!.id, 11);
+});
+
+test('Official MCP Registry server.json (2025-12-11), glama.json, Glama-ready Dockerfile/.dockerignore & SHA-pinned GHCR/OIDC workflows', () => {
+  const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')) as { version: string };
+  assert.ok(!fs.existsSync(path.join(ROOT, 'pro-pack')), 'Commercial pro-pack/ must not exist in public MIT repo');
+  assert.ok(!fs.existsSync(path.join(ROOT, 'pro-packs')), 'Commercial pro-packs/ must not exist in public MIT repo');
+  const rootFiles = fs.readdirSync(ROOT);
+  assert.equal(
+    rootFiles.some((f) => f.endsWith('.zip')),
+    false,
+    'Public MIT repo must not contain root .zip archives',
+  );
+
+  const serverJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'server.json'), 'utf8')) as {
+    $schema: string;
+    name: string;
+    title: string;
+    description: string;
+    version: string;
+    websiteUrl: string;
+    repository: { url: string; source: string; id: string };
+    packages: Array<Record<string, unknown>>;
+  };
+  assert.equal(serverJson.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
+  assert.equal(serverJson.name, 'io.github.NGrey9/certcliff-2027');
+  assert.equal(serverJson.version, pkg.version);
+  assert.ok(serverJson.description.length >= 1 && serverJson.description.length <= 100);
+  assert.equal(serverJson.websiteUrl, 'https://ngrey9.github.io/certcliff-2027/');
+  assert.deepEqual(serverJson.repository, {
+    url: 'https://github.com/NGrey9/certcliff-2027',
+    source: 'github',
+    id: '1512457626',
+  });
+  const ociPkg = serverJson.packages[0];
+  assert.ok(ociPkg, 'server.json must include an OCI package entry');
+  assert.equal(ociPkg.registryType, 'oci');
+  assert.equal(ociPkg.identifier, `ghcr.io/ngrey9/certcliff-2027:v${pkg.version}`);
+  assert.equal(ociPkg.runtimeHint, 'docker');
+  assert.deepEqual(ociPkg.transport, { type: 'stdio' });
+  assert.equal('registryBaseUrl' in ociPkg, false);
+  assert.equal('version' in ociPkg, false);
+  assert.equal('fileSha256' in ociPkg, false);
+
+  const glamaJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'glama.json'), 'utf8')) as {
+    $schema: string;
+    maintainers: string[];
+  };
+  assert.equal(glamaJson.$schema, 'https://glama.ai/mcp/schemas/server.json');
+  assert.deepEqual(glamaJson.maintainers, ['NGrey9']);
+
+  const dockerfile = fs.readFileSync(path.join(ROOT, 'Dockerfile'), 'utf8');
+  assert.match(dockerfile, /^FROM node:24-alpine\b/m);
+  assert.ok(dockerfile.includes('io.modelcontextprotocol.server.name="io.github.NGrey9/certcliff-2027"'));
+  assert.match(dockerfile, /^USER certcliff\b/m);
+  assert.match(dockerfile, /^CMD \["node", "src\/mcp-server\.ts"\]\s*$/m);
+
+  const dockerignore = fs.readFileSync(path.join(ROOT, '.dockerignore'), 'utf8');
+  for (const item of ['.git', '.github', 'docs', 'tests', 'pro-pack', 'pro-packs', '*.zip', '.env']) {
+    assert.ok(dockerignore.split(/\r?\n/).some((line) => line.trim() === item), `.dockerignore missing ${item}`);
+  }
+
+  for (const wfName of ['ghcr.yml', 'mcp-registry-publish.yml']) {
+    const yml = fs.readFileSync(path.join(ROOT, '.github', 'workflows', wfName), 'utf8');
+    assert.equal(yml.includes('\t'), false, `${wfName} must not contain tabs`);
+    assert.match(yml, /\bworkflow_dispatch:/);
+    const uses = [...yml.matchAll(/^\s*uses:\s*([^\s#]+)/gm)].map((m) => m[1] ?? '');
+    assert.ok(uses.length >= 3, `${wfName} expected >= 3 pinned actions`);
+    for (const ref of uses) {
+      assert.match(ref, /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+@[0-9a-f]{40}$/, `Unpinned action in ${wfName}: ${ref}`);
+    }
+  }
 });

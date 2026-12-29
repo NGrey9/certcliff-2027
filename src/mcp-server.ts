@@ -40,6 +40,12 @@ export const MCP_TOOLS = [
     name: 'certcliff_audit_pem',
     description:
       'Audit an X.509 PEM certificate or fullchain PEM bundle offline against the 15/03/2027 dual TLS cliff: CA/B Forum Ballot SC-081v3 (200d -> 100d -> 47d lifetime limits) and Chrome 164+/Edge ECDSA P-256 (OID 1.2.840.10045.3.1.7) & legacy Root CA distrust.',
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
     inputSchema: {
       type: 'object',
       additionalProperties: false,
@@ -77,6 +83,12 @@ export const MCP_TOOLS = [
     name: 'certcliff_check_inventory',
     description:
       'Evaluate a JSON certificate inventory fleet against CA/B Forum SC-081v3 (100-day / 47-day) and Chrome 164+ P-256 CA distrust, compute BigInt annual renewal workload & outage risk exposure, and output JSON, SARIF 2.1.0, or Markdown summary.',
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
     inputSchema: {
       type: 'object',
       additionalProperties: false,
@@ -124,6 +136,12 @@ export const MCP_TOOLS = [
     name: 'certcliff_generate_acme_plan',
     description:
       'Generate ready-to-apply SC-081v3 (<=60-day / <=47-day) and Chrome 164+ P-384/RSA-3072 auto-remediation configs for Kubernetes cert-manager YAML, Caddyfile, and Nginx + acme.sh with ACME ARI (RFC 9773).',
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
     inputSchema: {
       type: 'object',
       additionalProperties: false,

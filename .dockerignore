@@ -1,0 +1,16 @@
+.git
+.github
+docs
+tests
+pro-pack
+pro-packs
+dist
+node_modules
+*.zip
+*.sha256
+.env
+.env.*
+.pytest_cache
+__pycache__
+*.md
+!README.md

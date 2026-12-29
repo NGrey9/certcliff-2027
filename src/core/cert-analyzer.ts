@@ -2,7 +2,7 @@ import { X509Certificate } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
-export const CERTCLIFF_VERSION = '1.0.0';
+export const CERTCLIFF_VERSION = '1.0.1';
 export const MS_PER_DAY = 86_400_000;
 
 export const SC081V3_CUTOFFS = {
