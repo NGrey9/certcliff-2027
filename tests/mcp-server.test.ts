@@ -276,3 +276,73 @@ test('Official MCP Registry server.json (2025-12-11), glama.json, Glama-ready Do
     }
   }
 });
+
+test('1200x630 docs/og-card.png, OG/Twitter meta tags, llms.txt, robots.txt, sitemap.xml & VeriStack 8-server footer bar', () => {
+  const docsDir = path.join(ROOT, 'docs');
+  const pngBuf = fs.readFileSync(path.join(docsDir, 'og-card.png'));
+  assert.equal(pngBuf.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', 'docs/og-card.png missing PNG signature');
+  assert.equal(pngBuf.readUInt32BE(16), 1200, 'docs/og-card.png width must be 1200');
+  assert.equal(pngBuf.readUInt32BE(20), 630, 'docs/og-card.png height must be 630');
+
+  const indexHtml = fs.readFileSync(path.join(docsDir, 'index.html'), 'utf8');
+  for (const token of [
+    '<meta property="og:title"',
+    '<meta property="og:description"',
+    '<meta property="og:image" content="https://ngrey9.github.io/certcliff-2027/og-card.png">',
+    '<meta property="og:url" content="https://ngrey9.github.io/certcliff-2027/">',
+    '<meta property="og:type" content="website">',
+    '<meta name="twitter:card" content="summary_large_image">',
+    '<meta name="twitter:image" content="https://ngrey9.github.io/certcliff-2027/og-card.png">',
+    'VeriStack Studio &mdash; 8 Active Official MCP Registry Servers',
+    'https://ngrey9.github.io/veristack-studio/',
+    'https://ngrey9.github.io/veristack-studio/#mcp-bundle',
+    'https://ngrey9.github.io/burnclamp/',
+    'https://ngrey9.github.io/pinfence/',
+    'https://ngrey9.github.io/hookguard/',
+    'https://ngrey9.github.io/rowfence/',
+  ]) {
+    assert.ok(indexHtml.includes(token), `docs/index.html missing ${token}`);
+  }
+  for (const m of indexHtml.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)) {
+    assert.match(m[0], /\brel="[^"]*noopener[^"]*noreferrer[^"]*"/, `target="_blank" link missing rel="noopener noreferrer": ${m[0]}`);
+  }
+
+  const readmeMd = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
+  for (const token of [
+    'VeriStack Studio — 8 Active Official MCP Registry Servers',
+    'https://ngrey9.github.io/veristack-studio/',
+    'https://ngrey9.github.io/burnclamp/',
+    'https://ngrey9.github.io/pinfence/',
+    'https://ngrey9.github.io/hookguard/',
+    'https://ngrey9.github.io/rowfence/',
+    'https://buy.polar.sh/polar_cl_TrhWQPsqLPKw417NECe9P3SpXUyCEUv7LlsAE1LO8fC',
+  ]) {
+    assert.ok(readmeMd.includes(token), `README.md missing ${token}`);
+  }
+
+  const robots = fs.readFileSync(path.join(docsDir, 'robots.txt'), 'utf8');
+  assert.match(robots, /Allow:\s*\//);
+  assert.ok(robots.includes('Sitemap: https://ngrey9.github.io/certcliff-2027/sitemap.xml'));
+
+  const sitemap = fs.readFileSync(path.join(docsDir, 'sitemap.xml'), 'utf8');
+  const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1] ?? '');
+  assert.equal(locs.length, 5);
+  for (const loc of locs) {
+    assert.ok(loc.startsWith('https://ngrey9.github.io/certcliff-2027/'), `Unexpected sitemap loc: ${loc}`);
+    const rel = loc.slice('https://ngrey9.github.io/certcliff-2027/'.length) || 'index.html';
+    assert.ok(fs.existsSync(path.join(docsDir, rel)), `sitemap.xml references missing docs/${rel}`);
+  }
+
+  const llms = fs.readFileSync(path.join(docsDir, 'llms.txt'), 'utf8');
+  for (const token of [
+    'io.github.NGrey9/certcliff-2027',
+    'ghcr.io/ngrey9/certcliff-2027:v1.0.1',
+    'https://github.com/NGrey9/certcliff-2027',
+    'https://ngrey9.github.io/certcliff-2027/',
+    'https://buy.polar.sh/polar_cl_MEMuHSn6WPp6FbUtZcr0HiwLJ9Tx3j2Ts3VmF4XzAHy',
+    'https://buy.polar.sh/polar_cl_6Gcbn4eWT1eNlTLQfqzgjVDH1lkpUSIHwB7PO0ttGcM',
+    'https://buy.polar.sh/polar_cl_TrhWQPsqLPKw417NECe9P3SpXUyCEUv7LlsAE1LO8fC',
+  ]) {
+    assert.ok(llms.includes(token), `docs/llms.txt missing ${token}`);
+  }
+});

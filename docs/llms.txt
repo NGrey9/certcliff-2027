@@ -1,0 +1,55 @@
+# CertCliff 2027 v1.0.1
+
+> Local-first, zero-dependency offline X.509 ASN.1 DER TLS cliff auditor, `BigInt` renewal workload & outage exposure calculator, SARIF 2.1.0 exporter, 1-click ACME ARI auto-remediation generator (`cert-manager` YAML, Caddyfile, Nginx + `acme.sh`), GitHub Action (`NGrey9/certcliff-2027@v1`), native `stdio` MCP server, and Strict-CSP offline browser workbench for the `15 March 2027` dual WebPKI deadline (CA/B Forum Ballot SC-081v3 `100d` -> `47d` + Chrome 164+/Edge ECDSA P-256 CA distrust).
+
+## Canonical Links & Distribution
+
+- [Offline Strict-CSP Workbench](https://ngrey9.github.io/certcliff-2027/): Client-side X.509 PEM & fleet inventory scanner (`connect-src 'none'`, 0 telemetry, 0 uploads)
+- [MIT Open-Source Repository](https://github.com/NGrey9/certcliff-2027): Zero runtime or dev dependencies (`Node.js >= 24`, Release `v1.0.1`: `https://github.com/NGrey9/certcliff-2027/releases/tag/v1.0.1`)
+- **Official MCP Registry Namespace:** `io.github.NGrey9/certcliff-2027`
+- **Public GHCR OCI Image:** `ghcr.io/ngrey9/certcliff-2027:v1.0.1` (non-root Alpine container, default `stdio` MCP transport)
+- **MCP `stdio` Tools (3):** `certcliff_audit_pem`, `certcliff_check_inventory`, `certcliff_generate_acme_plan`
+- **GitHub Action:** `uses: NGrey9/certcliff-2027@v1` (Node 24 native PR cliff gate)
+- [Privacy Policy](https://ngrey9.github.io/certcliff-2027/privacy.html) · [Terms of Service](https://ngrey9.github.io/certcliff-2027/terms.html) · [14-Day Refund Policy](https://ngrey9.github.io/certcliff-2027/refund.html)
+
+## CLI & Air-Gapped Container Commands
+
+```bash
+# 1. Audit legacy certificate fleet against 15/03/2027 dual cliff (exit 2 = CLIFF_VIOLATION)
+node src/cli.ts scan ./samples/legacy-fleet.json --format md --cutoff 2027-03-15
+
+# 2. Audit ACME 60-day ready fleet (100/100 PASS -> exit 0)
+node src/cli.ts scan ./samples/acme-ready-fleet.json --format json --cutoff 2027-03-15
+
+# 3. Export SARIF 2.1.0 for GitHub Code Scanning & generate cert-manager ECDSA P-384 YAML
+node src/cli.ts scan ./samples --format sarif --cutoff 2027-03-15 --out certcliff.sarif.json
+node src/cli.ts remediate ./samples/legacy-fleet.json --target cert-manager --key ecdsa-p384 --days 60
+
+# 4. Run native stdio MCP server locally or air-gapped via GHCR OCI
+node src/mcp-server.ts
+docker run -i --rm --network none ghcr.io/ngrey9/certcliff-2027:v1.0.1
+```
+
+## Empirical Verification & Standards Grounding
+
+- **Dual `15 March 2027` Technical Deadlines:** CA/B Forum Ballot SC-081v3 (`200d` -> `100d` on `2027-03-15`, `47d` on `2029-03-15`) + Chrome 164+/Edge distrust of CA/intermediate certificates backed by `ECDSA P-256` (`OID 1.2.840.10045.3.1.7`) and legacy distrusted roots.
+- **Runtime Dependencies:** `0` (`"dependencies": {}`, `"devDependencies": {}`; built-in `node:crypto.X509Certificate` + pure ASN.1 DER TLV parser).
+- **Verified Fleet Fixtures:** `samples/legacy-fleet.json` (`--cutoff 2027-03-15`) scores `0/100` (`CLIFF VIOLATION`, exit `2`, `3` cliff violations, `2` P-256 CA hits, `18` renewals/yr, `$138,150.00` BigInt outage exposure); `samples/acme-ready-fleet.json` scores `100/100` (`PASS`, exit `0`).
+- **Automated Verification:** Node 24 unit, X.509 PEM chain, CLI, GitHub Action & stdio MCP E2E tests (`npm test`) + Playwright Chromium subpath audit (`1440×900` & `390×844`, `0px` overflow, `XSS=None`).
+
+## Commercial Pro Packs (Polar.sh Merchant of Record · USD · 14-Day Refund)
+
+MIT Open Core stays `$0` forever. Optional commercial Pro Packs (instant License Key + reproducible SHA-256 verified `certcliff-2027-pro-v1.0.0.zip`, `84,680 B`, SHA-256 `3581af610276d80431b0e7cbd79bedc90f5af35ec0c9f50f4fd724d56a88b7b6` via [Polar.sh Customer Portal](https://polar.sh/ngrey9-studio/portal)):
+
+- **CertCliff 2027 Indie Pro (`$39` one-time):** `https://buy.polar.sh/polar_cl_MEMuHSn6WPp6FbUtZcr0HiwLJ9Tx3j2Ts3VmF4XzAHy`
+- **CertCliff 2027 Team CI Pack (`$129` one-time · unlimited seats):** `https://buy.polar.sh/polar_cl_6Gcbn4eWT1eNlTLQfqzgjVDH1lkpUSIHwB7PO0ttGcM`
+- **VeriStack MCP Security + FinOps All-in-One Bundle (`$49` one-time · Save `$48`):** `https://buy.polar.sh/polar_cl_TrhWQPsqLPKw417NECe9P3SpXUyCEUv7LlsAE1LO8fC` (BurnClamp Team `$39` + PinFence SecOps `$39` + DataExit Starter `$19`, 6 instant Polar.sh benefits)
+
+## VeriStack Studio — 8 Active Official MCP Registry Servers
+
+- [VeriStack Studio Catalog](https://ngrey9.github.io/veristack-studio/): Full catalog of 8 Official MCP Registry servers, 14 local-first commercial kits & `.well-known/ai-catalog.json`
+- [BurnClamp ($9–$39)](https://ngrey9.github.io/burnclamp/) (`io.github.NGrey9/burnclamp`): Local AI Agent & MCP FinOps Circuit-Breaker & Bloat X-Ray
+- [PinFence ($9–$39)](https://ngrey9.github.io/pinfence/) (`io.github.NGrey9/pinfence`): MCP Tool-Poisoning Scanner, `O(n)` Tag-Block Unicode Decoder & SHA-256 `mcp.lock.json`
+- [HookGuard ($9–$39)](https://ngrey9.github.io/hookguard/) (`io.github.NGrey9/hookguard`): 7-Scheme RFC 4231 HMAC Webhook Verifier & Loopback Chaos Runner
+- [RowFence ($9–$39)](https://ngrey9.github.io/rowfence/) (`io.github.NGrey9/rowfence`): 12-Rule PostgreSQL & Supabase RLS Auditor, 4×4 Tenant Matrix & pgTAP Generator
+- [DataExit Kit](https://ngrey9.github.io/dataexit-eu-act/) (`io.github.NGrey9/dataexit-eu-act`) · [BugSnap MCP](https://ngrey9.github.io/bugsnap-mcp/) (`io.github.NGrey9/bugsnap-mcp`) · [AnchorPulse](https://ngrey9.github.io/anchorpulse/) (`io.github.NGrey9/anchorpulse`)

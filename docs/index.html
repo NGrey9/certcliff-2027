@@ -6,6 +6,18 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'self'; object-src 'none';">
   <title>CertCliff 2027 — 15/03/2027 TLS Dual-Cliff Scanner &amp; Interactive Workbench</title>
   <meta name="description" content="Zero-install offline TLS readiness workbench, Node 24 CLI, MCP Server, and GitHub Action for the 15/03/2027 dual deadline: CA/B Forum Ballot SC-081v3 (100-day to 47-day max lifetime) and Chrome 164+/Edge ECDSA P-256 &amp; legacy Root CA distrust.">
+  <meta property="og:title" content="CertCliff 2027 v1.0.1 — 15/03/2027 TLS Dual-Cliff X.509 Auditor">
+  <meta property="og:description" content="0 deps · Node 24 ASN.1 DER X.509 auditor for SC-081v3 (100d -> 47d) &amp; Chrome 164+ ECDSA P-256 CA distrust, SARIF 2.1.0 CI gate, 1-click ACME ARI auto-fix &amp; native stdio MCP server. MIT Open Core.">
+  <meta property="og:image" content="https://ngrey9.github.io/certcliff-2027/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CertCliff 2027 — Offline X.509 ASN.1 DER Auditor for SC-081v3 &amp; Chrome 164+, 0 Deps">
+  <meta property="og:url" content="https://ngrey9.github.io/certcliff-2027/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CertCliff 2027 — SC-081v3 &amp; Chrome 164+ TLS Dual-Cliff Scanner">
+  <meta name="twitter:description" content="0 deps · 100d -> 47d SC-081v3 + Chrome 164+ P-256 CA OID gate · SARIF 2.1.0 · GitHub Action + MCP · MIT.">
+  <meta name="twitter:image" content="https://ngrey9.github.io/certcliff-2027/og-card.png">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./styles.css">
 </head>
@@ -436,14 +448,58 @@ node src/mcp-server.ts</code></pre>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-row">
-      <div>&copy; 2026 Nguyen Thanh Nhan / VeriStack Studio (NGrey9). MIT Licensed Core.</div>
-      <div class="footer-links">
-        <a href="./index.html">Workbench</a>
-        <a href="./privacy.html">Privacy Policy</a>
-        <a href="./terms.html">Terms of Service</a>
-        <a href="./refund.html">Refund Policy</a>
-        <a href="https://ngrey9.github.io/veristack-studio/#services" target="_blank" rel="noopener noreferrer">VeriStack Studio</a>
+    <div class="container">
+      <nav class="suite-strip" aria-label="VeriStack Studio — 8 Active Official MCP Registry Servers">
+        <div class="suite-head">
+          <div>
+            <span class="suite-title">VeriStack Studio &mdash; 8 Active Official MCP Registry Servers</span>
+            <span class="suite-sub">0 Deps &middot; Strict CSP Offline &middot; MIT Open Core &middot; io.github.NGrey9/*</span>
+          </div>
+          <div class="suite-head-actions">
+            <a class="suite-pill-link" href="https://ngrey9.github.io/veristack-studio/" target="_blank" rel="noopener noreferrer">VeriStack Studio &nearr;</a>
+            <a class="suite-pill-link suite-pill-bundle" href="https://ngrey9.github.io/veristack-studio/#mcp-bundle" target="_blank" rel="noopener noreferrer">$49 All-in-One Bundle &nearr;</a>
+          </div>
+        </div>
+        <div class="suite-grid">
+          <a class="suite-card" href="https://ngrey9.github.io/burnclamp/" target="_blank" rel="noopener noreferrer">
+            <div class="suite-card-top">
+              <span class="suite-card-name">BurnClamp ($9&ndash;$39) &nearr;</span>
+              <span class="suite-card-tag">MCP FinOps</span>
+            </div>
+            <span class="suite-card-desc">AI Agent &amp; MCP FinOps &middot; BigInt micro-USD &middot; Bloat X-Ray</span>
+          </a>
+          <a class="suite-card" href="https://ngrey9.github.io/pinfence/" target="_blank" rel="noopener noreferrer">
+            <div class="suite-card-top">
+              <span class="suite-card-name">PinFence ($9&ndash;$39) &nearr;</span>
+              <span class="suite-card-tag">MCP AppSec</span>
+            </div>
+            <span class="suite-card-desc">O(n) Tag-Block Unicode Decoder &amp; SHA-256 mcp.lock.json</span>
+          </a>
+          <a class="suite-card" href="https://ngrey9.github.io/hookguard/" target="_blank" rel="noopener noreferrer">
+            <div class="suite-card-top">
+              <span class="suite-card-name">HookGuard ($9&ndash;$39) &nearr;</span>
+              <span class="suite-card-tag">Webhooks</span>
+            </div>
+            <span class="suite-card-desc">7 HMAC-SHA256 Schemes &middot; 20-&gt;100 Loopback Chaos Score</span>
+          </a>
+          <a class="suite-card" href="https://ngrey9.github.io/rowfence/" target="_blank" rel="noopener noreferrer">
+            <div class="suite-card-top">
+              <span class="suite-card-name">RowFence ($9&ndash;$39) &nearr;</span>
+              <span class="suite-card-tag">Postgres RLS</span>
+            </div>
+            <span class="suite-card-desc">12 RLS Rules &middot; 4&times;4 Tenant Matrix &middot; Auto-Fix &amp; pgTAP</span>
+          </a>
+        </div>
+      </nav>
+      <div class="footer-row">
+        <div>&copy; 2026 Nguyen Thanh Nhan / VeriStack Studio (NGrey9). MIT Licensed Core.</div>
+        <div class="footer-links">
+          <a href="./index.html">Workbench</a>
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./terms.html">Terms of Service</a>
+          <a href="./refund.html">Refund Policy</a>
+          <a href="https://ngrey9.github.io/veristack-studio/#services" target="_blank" rel="noopener noreferrer">VeriStack Studio</a>
+        </div>
       </div>
     </div>
   </footer>

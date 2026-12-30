@@ -115,4 +115,19 @@ tsc -p tsconfig.json --noEmit
 - **Commercial Archive Integrity (`certcliff-2027-pro-v1.0.0.zip`):** Paid Pro Pack templates are delivered exclusively through Polar.sh File Download Benefit (kept separate from this public MIT repository). Verify your downloaded archive offline against SHA-256 `3581af610276d80431b0e7cbd79bedc90f5af35ec0c9f50f4fd724d56a88b7b6` (`84,680 B`). Covered by our [14-Day Refund Policy](./docs/refund.html).
 - **Enterprise TLS Cliff Migration Sprints & Commercial Inquiries:** Fixed-price engineering delivery and commercial licensing requests via [VeriStack Studio](https://ngrey9.github.io/veristack-studio/#services).
 
+---
+
+## VeriStack Studio — 8 Active Official MCP Registry Servers
+
+**CertCliff 2027** (`io.github.NGrey9/certcliff-2027` · `ghcr.io/ngrey9/certcliff-2027:v1.0.1`) is part of the **[VeriStack Studio](https://ngrey9.github.io/veristack-studio/)** zero-dependency, Strict-CSP offline ecosystem (`8` active Official MCP Registry servers, `0` telemetry):
+
+| Server | Focus | Live Workbench | Official MCP Registry |
+| :--- | :--- | :--- | :--- |
+| **BurnClamp (`$9–$39`)** | AI Agent & MCP FinOps · `BigInt` Micro-USD · Bloat X-Ray | [ngrey9.github.io/burnclamp/](https://ngrey9.github.io/burnclamp/) | `io.github.NGrey9/burnclamp` |
+| **PinFence (`$9–$39`)** | MCP Tool-Poisoning · `O(n)` Tag-Block Decoder · `mcp.lock.json` | [ngrey9.github.io/pinfence/](https://ngrey9.github.io/pinfence/) | `io.github.NGrey9/pinfence` |
+| **HookGuard (`$9–$39`)** | 7-Scheme RFC 4231 HMAC Verifier · `20->100` Loopback Chaos | [ngrey9.github.io/hookguard/](https://ngrey9.github.io/hookguard/) | `io.github.NGrey9/hookguard` |
+| **RowFence (`$9–$39`)** | 12 Postgres/Supabase RLS Rules · 4×4 Matrix · pgTAP Gen | [ngrey9.github.io/rowfence/](https://ngrey9.github.io/rowfence/) | `io.github.NGrey9/rowfence` |
+
+Save `$48` (`$97` value -> `$49 USD` one-time) with the **[VeriStack MCP Security + FinOps All-in-One Bundle (Polar.sh)](https://buy.polar.sh/polar_cl_TrhWQPsqLPKw417NECe9P3SpXUyCEUv7LlsAE1LO8fC)** (BurnClamp Team `$39` + PinFence SecOps `$39` + DataExit Starter `$19`) or browse all 8 servers at **[VeriStack Studio](https://ngrey9.github.io/veristack-studio/)**.
+
 Project governance & legal documentation: [Security Policy](./SECURITY.md) · [Contributing](./CONTRIBUTING.md) · [Changelog](./CHANGELOG.md) · [Privacy Policy](./docs/privacy.html) · [Terms of Service](./docs/terms.html) · [14-Day Refund Policy](./docs/refund.html).

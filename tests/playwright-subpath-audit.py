@@ -34,8 +34,10 @@ import json
 import os
 import re
 import socketserver
+import struct
 import sys
 import threading
+import urllib.request
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -219,6 +221,48 @@ def run_browser_audit() -> dict:
 
                         # Deep interactive & XSS audit on desktop index.html
                         if page_name == "index.html" and vp_name == "desktop-1440x900":
+                            og_meta = page.evaluate(
+                                """() => ({
+                                  ogImage: document.querySelector('meta[property="og:image"]')?.getAttribute('content') || '',
+                                  twitterCard: document.querySelector('meta[name="twitter:card"]')?.getAttribute('content') || '',
+                                  twitterImage: document.querySelector('meta[name="twitter:image"]')?.getAttribute('content') || '',
+                                  suiteLinks: Array.from(document.querySelectorAll('.suite-strip a[href]')).map((a) => ({
+                                    href: a.getAttribute('href'),
+                                    target: a.getAttribute('target') || '',
+                                    rel: a.getAttribute('rel') || '',
+                                  })),
+                                })"""
+                            )
+                            assert og_meta["ogImage"] == "https://ngrey9.github.io/certcliff-2027/og-card.png"
+                            assert og_meta["twitterCard"] == "summary_large_image"
+                            assert og_meta["twitterImage"] == "https://ngrey9.github.io/certcliff-2027/og-card.png"
+                            suite_hrefs = {item["href"] for item in og_meta["suiteLinks"]}
+                            for req_href in (
+                                "https://ngrey9.github.io/veristack-studio/",
+                                "https://ngrey9.github.io/veristack-studio/#mcp-bundle",
+                                "https://ngrey9.github.io/burnclamp/",
+                                "https://ngrey9.github.io/pinfence/",
+                                "https://ngrey9.github.io/hookguard/",
+                                "https://ngrey9.github.io/rowfence/",
+                            ):
+                                assert req_href in suite_hrefs, f"Footer missing {req_href}"
+                            for item in og_meta["suiteLinks"]:
+                                assert item["target"] == "_blank" and "noopener" in item["rel"] and "noreferrer" in item["rel"]
+
+                            with urllib.request.urlopen(f"{base_url}/og-card.png") as r:
+                                assert r.status == 200
+                                png_bytes = r.read()
+                                assert png_bytes[:8] == b"\x89PNG\r\n\x1a\n"
+                                assert struct.unpack(">II", png_bytes[16:24]) == (1200, 630)
+                            for seo_file, needle in [
+                                ("llms.txt", "io.github.NGrey9/certcliff-2027"),
+                                ("robots.txt", "Sitemap: https://ngrey9.github.io/certcliff-2027/sitemap.xml"),
+                                ("sitemap.xml", "<loc>https://ngrey9.github.io/certcliff-2027/llms.txt</loc>"),
+                            ]:
+                                with urllib.request.urlopen(f"{base_url}/{seo_file}") as r:
+                                    assert r.status == 200
+                                    assert needle in r.read().decode("utf-8"), f"{seo_file} missing {needle}"
+
                             # Verify Preset (a) default Legacy 398-Day
                             verdict_a = page.locator("#wb-verdict-pill").inner_text()
                             assert "CLIFF VIOLATION" in verdict_a, f"Expected CLIFF VIOLATION on preset (a), got {verdict_a}"
